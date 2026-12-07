@@ -1,0 +1,12 @@
+{
+  "name": "rocksell-2fa",
+  "version": "1.0.0",
+  "description": "Bot de autenticacao 2FA RockSell",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}

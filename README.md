@@ -1,0 +1,123 @@
+# RockSell 2FA
+
+Bot de Discord para geração de códigos 2FA (TOTP), com painel administrativo, mensagens efêmeras e emojis personalizados.
+
+## Sobre
+
+O RockSell 2FA disponibiliza um painel no Discord para que administradores possam abrir um modal, inserir a chave 2FA e receber um código temporário de 6 dígitos. O código é gerado localmente pelo bot, sem enviar a chave para serviços externos.
+
+## Funcionalidades
+
+- Comando `/painel` restrito a administradores e ao owner configurado.
+- Confirmação efêmera e painel com embed, banner e botões.
+- Modal para inserir a chave 2FA secreta.
+- Geração de código TOTP de 6 dígitos, com período de 30 segundos.
+- Mensagem do código efêmera, editada apenas quando o código muda.
+- Timestamp relativo do Discord, atualizado automaticamente pelo cliente.
+- Botão `🌐 Site 2FA` apontando para https://2fa.zone.
+- Upload automático dos emojis personalizados na primeira execução.
+
+## Requisitos
+
+- Node.js 20 ou superior.
+- npm.
+- Um bot criado no Discord Developer Portal.
+- Permissões no servidor: Ver Canal, Enviar Mensagens, Inserir Links, Anexar Arquivos e Usar Emojis Externos.
+- Escopos de convite: `bot` e `applications.commands`.
+
+## Instalação
+
+1. Clone o repositório:
+
+```bash
+git clone https://github.com/iammatheuszn/rocksell-2fa.git
+cd rocksell-2fa
+```
+
+2. Instale as dependências:
+
+```bash
+npm install
+```
+
+3. Crie o arquivo `config.json` na raiz:
+
+```json
+{
+  "token": "SEU_TOKEN",
+  "ownerId": "SEU_ID"
+}
+```
+
+- `token`: token do bot, obtido no Discord Developer Portal.
+- `ownerId`: ID do usuário que também poderá usar o painel, além dos administradores.
+
+4. Inicie o bot:
+
+- Windows: execute `start.bat`.
+- Ou use `npm start`.
+
+O `start.bat` verifica o Node.js, instala as dependências quando necessário e inicia o bot.
+
+## Configuração
+
+- `config.json` — token e ownerId. Não versionar este arquivo.
+- `src/db/painel.json` — textos do painel, banner, botões, modal, tempos e mensagens de erro.
+- `src/db/emojis.json` — definições dos emojis personalizados. Os IDs são preenchidos automaticamente na primeira execução.
+- `src/db/assets/` — imagens usadas pelo painel e pelos emojis.
+
+Os emojis são criados como emojis de aplicação do bot. Se já existir um emoji com o mesmo nome, o bot reutiliza e salva o ID. Para criar novamente, deixe o campo `id` vazio.
+
+## Estrutura
+
+```text
+.
+├── index.js
+├── start.bat
+├── package.json
+├── config.json
+├── README.md
+└── src
+    ├── commands
+    │   └── painel.js
+    ├── db
+    │   ├── assets
+    │   ├── emojis.json
+    │   └── painel.json
+    ├── events
+    │   └── interactionCreate.js
+    └── handlers
+        ├── deploy.js
+        ├── emojis.js
+        ├── panel.js
+        └── totp.js
+```
+
+## Comandos
+
+### `/painel`
+
+Envia o painel de geração de códigos 2FA. Apenas administradores do servidor ou o usuário definido em `ownerId` podem usar.
+
+Ao clicar em **Pegar Código**, o bot abre um modal para a chave secreta. A resposta com o código é efêmera e só pode ser vista pelo usuário que abriu o modal.
+
+## Como funciona
+
+- A chave é normalizada e o código é gerado com TOTP (RFC 6238, SHA-1, 6 dígitos, período de 30 segundos).
+- A mensagem do código é editada somente quando o código muda. O tempo restante é exibido com `<t:...:R>` e atualizado pelo próprio Discord.
+- Ao fechar a mensagem efêmera, a edição é interrompida.
+- A atualização também para após o limite configurado em `src/db/painel.json` (padrão: 14 minutos).
+- As chaves não são salvas em banco de dados; ficam apenas na memória durante a sessão do código.
+
+## Segurança
+
+- Nunca envie o `config.json` para o GitHub. Ele está no `.gitignore`.
+- Não compartilhe sua chave 2FA com outras pessoas.
+- Se o token for exposto, gere um novo token no Discord Developer Portal.
+- O repositório é limpo: os IDs de emojis e os dados de execução não são versionados.
+
+## Autor
+
+Feito por [iammatheuszn](https://github.com/iammatheuszn).
+
+Repositório: https://github.com/iammatheuszn/rocksell-2fa

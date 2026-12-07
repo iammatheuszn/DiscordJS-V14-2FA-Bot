@@ -1,0 +1,20 @@
+{
+  "guia": {
+    "name": "rocksell_asc",
+    "file": "asc_static.png",
+    "fallback": "📥",
+    "id": ""
+  },
+  "aviso": {
+    "name": "rocksell_warning",
+    "file": "warning.png",
+    "fallback": "⚠️",
+    "id": ""
+  },
+  "erro": {
+    "name": "rocksell_erro",
+    "file": "deny.png",
+    "fallback": "❌",
+    "id": ""
+  }
+}
