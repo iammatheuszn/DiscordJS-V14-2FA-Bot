@@ -1,6 +1,6 @@
 # RockSell 2FA
 
-Bot de Discord para geração de códigos 2FA (TOTP), com painel administrativo, mensagens efêmeras e emojis personalizados.
+Bot de Discord feito com Discord.js v14 para geração de códigos 2FA (TOTP), com painel administrativo, mensagens efêmeras e emojis personalizados.
 
 ## Sobre
 
@@ -21,6 +21,7 @@ O RockSell 2FA disponibiliza um painel no Discord para que administradores possa
 
 - Node.js 20 ou superior.
 - npm.
+- Discord.js v14 (instalado pelo npm).
 - Um bot criado no Discord Developer Portal.
 - Permissões no servidor: Ver Canal, Enviar Mensagens, Inserir Links, Anexar Arquivos e Usar Emojis Externos.
 - Escopos de convite: `bot` e `applications.commands`.
@@ -30,8 +31,8 @@ O RockSell 2FA disponibiliza um painel no Discord para que administradores possa
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/iammatheuszn/rocksell-2fa.git
-cd rocksell-2fa
+git clone https://github.com/iammatheuszn/DiscordJS-V14-2FA-Bot.git
+cd DiscordJS-V14-2FA-Bot
 ```
 
 2. Instale as dependências:
@@ -40,7 +41,19 @@ cd rocksell-2fa
 npm install
 ```
 
-3. Crie o arquivo `config.json` na raiz:
+3. Crie o seu `config.json` a partir do exemplo:
+
+```bash
+copy config.json.example config.json
+```
+
+No Linux/macOS, use:
+
+```bash
+cp config.json.example config.json
+```
+
+Depois preencha `token` e `ownerId`:
 
 ```json
 {
@@ -61,6 +74,7 @@ O `start.bat` verifica o Node.js, instala as dependências quando necessário e 
 
 ## Configuração
 
+- `config.json.example` — modelo com placeholders para criar o arquivo local.
 - `config.json` — token e ownerId. Não versionar este arquivo.
 - `src/db/painel.json` — textos do painel, banner, botões, modal, tempos e mensagens de erro.
 - `src/db/emojis.json` — definições dos emojis personalizados. Os IDs são preenchidos automaticamente na primeira execução.
@@ -75,7 +89,8 @@ Os emojis são criados como emojis de aplicação do bot. Se já existir um emoj
 ├── index.js
 ├── start.bat
 ├── package.json
-├── config.json
+├── config.json.example
+├── LICENSE
 ├── README.md
 └── src
     ├── commands
@@ -120,4 +135,10 @@ Ao clicar em **Pegar Código**, o bot abre um modal para a chave secreta. A resp
 
 Feito por [iammatheuszn](https://github.com/iammatheuszn).
 
-Repositório: https://github.com/iammatheuszn/rocksell-2fa
+Repositório: https://github.com/iammatheuszn/DiscordJS-V14-2FA-Bot
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE).
+
+Copyright (c) 2026 iammatheuszn.
