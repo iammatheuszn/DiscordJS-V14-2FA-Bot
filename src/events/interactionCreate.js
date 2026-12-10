@@ -7,6 +7,7 @@ async function handleInteraction(interaction) {
   try {
     if (interaction.isChatInputCommand()) {
       if (interaction.commandName === 'painel') await painelCommand.execute(interaction);
+      if (interaction.commandName === 'codigo') await painelCommand.openModal(interaction);
       return;
     }
 

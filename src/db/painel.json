@@ -1,6 +1,7 @@
 {
   "comando": {
-    "descricao": "Envia o painel de geração de códigos 2FA"
+    "descricao": "Envia o painel de geração de códigos 2FA",
+    "descricaoCodigo": "Gera um código 2FA a partir da sua chave secreta"
   },
   "conteudo": {
     "titulo": "Gerador de Código 2FA",

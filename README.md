@@ -4,13 +4,15 @@ Bot de Discord feito com Discord.js v14 para geração de códigos 2FA (TOTP), c
 
 ## Sobre
 
-O RockSell 2FA disponibiliza um painel no Discord para que administradores possam abrir um modal, inserir a chave 2FA e receber um código temporário de 6 dígitos. O código é gerado localmente pelo bot, sem enviar a chave para serviços externos.
+O RockSell 2FA disponibiliza um painel no Discord com um modal para inserir a chave 2FA e receber um código temporário de 6 dígitos. Publicar o painel no canal é uma ação de administrador, mas usar o modal e ver o próprio código é liberado para qualquer membro. O código é gerado localmente pelo bot, sem enviar a chave para serviços externos.
 
 ## Funcionalidades
 
-- Comando `/painel` restrito a administradores e ao owner configurado.
+- Comando `/painel` restrito a administradores e ao owner configurado (só publica o painel).
+- Comando `/codigo` livre para qualquer membro: abre o modal direto, sem depender do painel.
+- Botão `Pegar Código` do painel também livre para qualquer membro.
 - Confirmação efêmera e painel com embed, banner e botões.
-- Modal para inserir a chave 2FA secreta.
+- Modal para inserir a chave 2FA secreta, sem checagem de permissão.
 - Geração de código TOTP de 6 dígitos, com período de 30 segundos.
 - Mensagem do código efêmera, editada apenas quando o código muda.
 - Timestamp relativo do Discord, atualizado automaticamente pelo cliente.
@@ -112,9 +114,15 @@ Os emojis são criados como emojis de aplicação do bot. Se já existir um emoj
 
 ### `/painel`
 
-Envia o painel de geração de códigos 2FA. Apenas administradores do servidor ou o usuário definido em `ownerId` podem usar.
+Envia o painel de geração de códigos 2FA. Apenas administradores do servidor ou o usuário definido em `ownerId` podem publicar o painel.
 
-Ao clicar em **Pegar Código**, o bot abre um modal para a chave secreta. A resposta com o código é efêmera e só pode ser vista pelo usuário que abriu o modal.
+Ao clicar em **Pegar Código**, o bot abre um modal para a chave secreta. Qualquer membro pode clicar nesse botão e receber o código, sem precisar de permissão.
+
+### `/codigo`
+
+Abre o mesmo modal diretamente, sem precisar do painel publicado. Livre para qualquer membro do servidor.
+
+A resposta com o código é efêmera e só pode ser vista pelo usuário que abriu o modal.
 
 ## Como funciona
 

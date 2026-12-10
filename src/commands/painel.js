@@ -19,11 +19,15 @@ function nextResetTimestamp(now, period) {
   return (Math.floor(now / (period * 1000)) + 1) * period;
 }
 
-async function execute(interaction) {
+function hasPanelAccess(interaction) {
   const isAdministrator = Boolean(interaction.memberPermissions?.has(PermissionFlagsBits.Administrator));
   const isOwner = interaction.user.id === ownerId;
 
-  if (!isAdministrator && !isOwner) {
+  return isAdministrator || isOwner;
+}
+
+async function execute(interaction) {
+  if (!hasPanelAccess(interaction)) {
     await interaction.reply({ content: format(painel.erros.semPermissao), flags: MessageFlags.Ephemeral });
     return;
   }
@@ -53,6 +57,7 @@ async function execute(interaction) {
   }
 }
 
+// Sem checagem de permissao: o modal e o codigo sao para todos (botao do painel ou /codigo).
 async function openModal(interaction) {
   const modal = new ModalBuilder()
     .setCustomId('modal_2fa')
@@ -112,6 +117,7 @@ function startCodeLoop(interaction, secret, initialCode) {
   timer.unref();
 }
 
+// Sem checagem de permissao: qualquer pessoa que enviou o modal recebe o proprio codigo.
 async function handleModal(interaction) {
   const secret = normalizeSecret(interaction.fields.getTextInputValue('chave_2fa'));
 
@@ -132,4 +138,4 @@ async function handleModal(interaction) {
   startCodeLoop(interaction, secret, code);
 }
 
-module.exports = { execute, openModal, handleModal };
+module.exports = { execute, openModal, handleModal, hasPanelAccess };
